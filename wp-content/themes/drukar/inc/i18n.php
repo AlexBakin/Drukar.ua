@@ -36,6 +36,7 @@ function drukar_t( $key ) {
 	if ( null === $strings ) {
 		$strings = apply_filters( 'drukar_strings', array(
 			'cta'           => array( 'uk' => 'Отримати КП', 'en' => 'Request a quote', 'pl' => 'Zapytaj o ofertę' ),
+			'cta_short'     => array( 'uk' => 'КП', 'en' => 'Quote', 'pl' => 'Oferta' ),
 			'shop'          => array( 'uk' => 'B2B Shop', 'en' => 'B2B Shop', 'pl' => 'Sklep B2B' ),
 			'home'          => array( 'uk' => 'DRUKAR — на головну', 'en' => 'DRUKAR — home', 'pl' => 'DRUKAR — strona główna' ),
 			'nav'           => array( 'uk' => 'Головне меню', 'en' => 'Main menu', 'pl' => 'Menu główne' ),

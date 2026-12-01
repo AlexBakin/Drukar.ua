@@ -109,8 +109,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .btn--shop span{display:none}
   .btn--shop{padding:0 13px}
 }
-/* Ноутбук / планшет: два рядки — лого + кнопки зверху, меню рядком знизу */
-@media (max-width:1180px) and (min-width:768px){
+.cta-short{display:none}
+/* До 1180px: дві строки — лого + кнопки зверху, меню рядком знизу. Бургера немає. */
+@media (max-width:1180px){
   .header__row{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}
   .logo{order:1}
   .actions{order:2;margin-left:auto}
@@ -123,28 +124,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .mega__inner{grid-template-columns:1fr 1.6fr;gap:28px;padding:28px 24px 32px}
   .mega__card{display:none}
 }
-@media (max-width:860px) and (min-width:768px){
+@media (max-width:860px){
   .btn--shop span{display:none}
   .btn--shop{padding:0 13px}
   .nav__link{font-size:13.5px}
-  .mega__inner{grid-template-columns:1fr}
-  .mega__intro p,.mega__intro .more{display:none}
+  .mega__inner{grid-template-columns:1fr;gap:12px}
+  .mega__intro p{display:none}
+  .mega__intro .more{margin-top:6px}
+  .mega__intro h3{font-size:18px;margin:6px 0 0}
 }
-/* Телефон */
+/* Телефон: меню — рядок, що гортається пальцем вбік */
 @media (max-width:767px){
-  .nav,.actions .lang,.actions .btn--primary{display:none}
-  .burger{display:grid}
-  .header__row{justify-content:space-between}
-  .btn--shop{height:44px;padding:0 12px}
-  .btn--shop span{display:none}
-  .mobile{display:block;position:fixed;left:0;right:0;top:var(--header-h);bottom:0;background:#fff;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:49}
-  .menu-open .mobile{transform:none}
-  .menu-open{overflow:hidden}
-}
-@media (max-width:560px){
-  .container{padding:0 18px}
-  :root{--header-h:64px}
+  .container{padding:0 16px}
+  .header__row{padding-top:8px;gap:8px}
+  .actions{gap:8px}
   .logo .logo__img{height:40px}
+  .lang a{padding:4px 7px}
+  .btn{height:40px;font-size:13.5px}
+  .btn--primary{padding:0 14px}
+  .btn--primary svg{display:none}
+  .btn--shop{width:40px;padding:0;justify-content:center}
+  .nav{margin-top:8px;margin-left:-16px;margin-right:-16px;flex-basis:calc(100% + 32px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .nav::-webkit-scrollbar{display:none}
+  .nav__list{width:max-content;justify-content:flex-start;gap:4px;padding:0 16px}
+  .nav__link{height:46px;padding:0 8px;font-size:14px}
+  .nav__link::after{left:8px;right:8px}
+  .mega{max-height:calc(100vh - 140px);overflow-y:auto}
+  .mega__inner{padding:16px 16px 20px}
+  .mega__links{grid-template-columns:1fr;gap:2px}
+  .mega__links a{padding:10px}
+}
+@media (max-width:400px){
+  .cta-long{display:none}
+  .cta-short{display:inline}
 }
 
 .m-acc{border-bottom:1px solid var(--line)}
@@ -201,3 +213,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px;border-radius:8px;color:var(--blue);font-weight:700}
 .logo__img{height:48px;width:auto;display:block}
 .nav__empty a{color:var(--blue);font-weight:600;font-size:14px}
+@media (max-width:350px){
+  .container{padding:0 12px}
+  .header__row,.actions{gap:6px}
+  .logo .logo__img{height:34px}
+  .lang a{padding:4px 5px}
+  .btn--primary{padding:0 10px}
+  .nav{margin-left:-12px;margin-right:-12px;flex-basis:calc(100% + 24px)}
+  .nav__list{padding:0 12px}
+}

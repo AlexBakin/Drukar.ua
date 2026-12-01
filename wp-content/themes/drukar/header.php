@@ -27,24 +27,11 @@ defined( 'ABSPATH' ) || exit;
 
 		<div class="actions">
 			<?php drukar_language_switcher(); ?>
-			<a href="<?php echo esc_url( drukar_cta_url() ); ?>" class="btn btn--primary"><?php drukar_e( 'cta' ); ?> <?php echo drukar_arrow(); // phpcs:ignore ?></a>
+			<a href="<?php echo esc_url( drukar_cta_url() ); ?>" class="btn btn--primary"><span class="cta-long"><?php drukar_e( 'cta' ); ?></span><span class="cta-short"><?php drukar_e( 'cta_short' ); ?></span> <?php echo drukar_arrow(); // phpcs:ignore ?></a>
 			<a href="<?php echo esc_url( drukar_shop_url() ); ?>" class="btn btn--shop" target="_blank" rel="noopener" title="<?php echo esc_attr( drukar_t( 'shop' ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span><?php drukar_e( 'shop' ); ?></span></a>
-			<button class="burger" type="button" aria-label="<?php echo esc_attr( drukar_t( 'menu' ) ); ?>" aria-expanded="false" aria-controls="mobile" id="burger"><span></span></button>
 		</div>
 	</div>
 	<div class="header__line" aria-hidden="true"></div>
 </header>
-
-<div class="mobile" id="mobile">
-	<?php drukar_render_mobile_menu( 'primary' ); ?>
-	<div class="m-foot">
-		<a href="<?php echo esc_url( drukar_cta_url() ); ?>" class="btn btn--primary"><?php drukar_e( 'cta' ); ?> <?php echo drukar_arrow(); // phpcs:ignore ?></a>
-		<a href="<?php echo esc_url( drukar_shop_url() ); ?>" class="btn btn--ghost" target="_blank" rel="noopener"><?php drukar_e( 'shop' ); ?></a>
-		<div class="row">
-			<?php drukar_language_switcher(); ?>
-			<div class="contact"><a href="mailto:<?php echo esc_attr( drukar_email() ); ?>"><b><?php echo esc_html( drukar_email() ); ?></b></a></div>
-		</div>
-	</div>
-</div>
 
 <main id="content">
