@@ -1,0 +1,180 @@
+{
+  "_comment": "Стартова структура головного меню DRUKAR трьома мовами. Використовується командою `wp drukar seed-menus` і HTML-прототипом. Після імпорту все редагується в адмінці: Зовнішній вигляд → Меню.",
+  "languages": ["uk", "en", "pl"],
+  "menu_names": { "uk": "Головне меню (UA)", "en": "Main menu (EN)", "pl": "Menu główne (PL)" },
+  "items": [
+    {
+      "slug": "products",
+      "title": { "uk": "Продукція", "en": "Products", "pl": "Produkty" },
+      "mega_title": { "uk": "Філамент для серійного друку", "en": "Filament for serial production", "pl": "Filament do druku seryjnego" },
+      "description": {
+        "uk": "PLA та PETG Ø1.75 мм у котушках по 3 кг. Повний цикл — від гранули до намотки.",
+        "en": "PLA and PETG Ø1.75 mm on 3 kg spools. Full cycle — from pellet to spool.",
+        "pl": "PLA i PETG Ø1,75 mm na szpulach 3 kg. Pełny cykl — od granulatu do nawinięcia."
+      },
+      "more": { "uk": "Весь каталог", "en": "Full catalogue", "pl": "Cały katalog" },
+      "card": {
+        "tag": { "uk": "Потужність", "en": "Capacity", "pl": "Moce produkcyjne" },
+        "big": { "uk": "320 т", "en": "320 t", "pl": "320 t" },
+        "text": {
+          "uk": "філаменту на місяць. Контроль діаметра лазером: Ø1.75 мм ±2%.",
+          "en": "of filament per month. Laser diameter control: Ø1.75 mm ±2%.",
+          "pl": "filamentu miesięcznie. Laserowa kontrola średnicy: Ø1,75 mm ±2%."
+        },
+        "link": { "uk": "Отримати КП", "en": "Request a quote", "pl": "Zapytaj o ofertę" },
+        "mono": "Ø1.75 ±2%"
+      },
+      "children": [
+        { "icon": "spool", "title": { "uk": "PETG", "en": "PETG", "pl": "PETG" },
+          "description": { "uk": "Міцність на розрив до 225 кг, для функціональних деталей", "en": "Tensile strength up to 225 kg, for functional parts", "pl": "Wytrzymałość na zerwanie do 225 kg, do części funkcjonalnych" } },
+        { "icon": "spool", "title": { "uk": "PLA", "en": "PLA", "pl": "PLA" },
+          "description": { "uk": "Міцність до 275 кг, стабільний друк на високих швидкостях", "en": "Strength up to 275 kg, stable printing at high speeds", "pl": "Wytrzymałość do 275 kg, stabilny druk przy dużych prędkościach" } },
+        { "icon": "palette", "title": { "uk": "Кольори та палітра", "en": "Colours", "pl": "Kolory" },
+          "description": { "uk": "15 кольорів, включно з тактичною лінійкою", "en": "15 colours, including a tactical range", "pl": "15 kolorów, w tym linia taktyczna" } },
+        { "icon": "flask", "title": { "uk": "Індивідуальні рецептури", "en": "Custom formulations", "pl": "Receptury na zamówienie" },
+          "description": { "uk": "Ваш колір, склад і розмір котушки", "en": "Your colour, composition and spool size", "pl": "Twój kolor, skład i rozmiar szpuli" } },
+        { "icon": "doc", "title": { "uk": "Технічні дані (TDS)", "en": "Technical data (TDS)", "pl": "Dane techniczne (TDS)" },
+          "description": { "uk": "Паспорти матеріалів і профілі друку", "en": "Material data sheets and print profiles", "pl": "Karty materiałowe i profile druku" } }
+      ]
+    },
+    {
+      "slug": "solutions",
+      "title": { "uk": "Рішення", "en": "Solutions", "pl": "Rozwiązania" },
+      "mega_title": { "uk": "Матеріал під вашу задачу", "en": "Material for your application", "pl": "Materiał do Twojego zastosowania" },
+      "description": {
+        "uk": "Ми працюємо з тими, хто друкує серіями: сотні принтерів, графік 24/7, без права на «погану партію».",
+        "en": "We work with those who print in series: hundreds of printers, 24/7, with no room for a “bad batch”.",
+        "pl": "Pracujemy z firmami, które drukują seryjnie: setki drukarek, praca 24/7, bez miejsca na „złą partię”."
+      },
+      "more": { "uk": "Усі рішення", "en": "All solutions", "pl": "Wszystkie rozwiązania" },
+      "card": {
+        "tag": { "uk": "Для закупівлі", "en": "For procurement", "pl": "Dla działu zakupów" },
+        "big": { "uk": "0,02%", "en": "0.02%", "pl": "0,02%" },
+        "text": {
+          "uk": "вологість філаменту. Однакова якість від партії до партії — підтверджено власною лабораторією.",
+          "en": "filament moisture. Consistent quality batch after batch — verified by our in-house lab.",
+          "pl": "wilgotności filamentu. Powtarzalna jakość partia po partii — potwierdzona we własnym laboratorium."
+        },
+        "link": { "uk": "Лабораторія", "en": "Our lab", "pl": "Laboratorium" },
+        "mono": "QC · BATCH"
+      },
+      "children": [
+        { "icon": "shield", "title": { "uk": "Оборонні та dual-use виробництва", "en": "Defence & dual-use manufacturing", "pl": "Produkcja obronna i dual-use" },
+          "description": { "uk": "Корпуси, кріплення, серійні компоненти", "en": "Housings, mounts, serial components", "pl": "Obudowy, mocowania, komponenty seryjne" } },
+        { "icon": "grid", "title": { "uk": "Друк-ферми та контрактні виробники", "en": "Print farms & contract manufacturers", "pl": "Farmy druku i producenci kontraktowi" },
+          "description": { "uk": "Стабільні партії для парку принтерів", "en": "Consistent batches for your printer fleet", "pl": "Stabilne partie dla parku drukarek" } },
+        { "icon": "wrench", "title": { "uk": "Індустрія", "en": "Industry", "pl": "Przemysł" },
+          "description": { "uk": "Оснастка, шаблони, серійні деталі", "en": "Tooling, jigs & fixtures, serial parts", "pl": "Oprzyrządowanie, szablony, części seryjne" } },
+        { "icon": "cap", "title": { "uk": "Освіта та R&D", "en": "Education & R&D", "pl": "Edukacja i R&D" },
+          "description": { "uk": "Лабораторії, університети, прототипування", "en": "Labs, universities, prototyping", "pl": "Laboratoria, uczelnie, prototypowanie" } }
+      ]
+    },
+    {
+      "slug": "partnership",
+      "title": { "uk": "Співпраця", "en": "Partnership", "pl": "Współpraca" },
+      "mega_title": { "uk": "Від запиту до регулярних поставок", "en": "From enquiry to regular supply", "pl": "Od zapytania do regularnych dostaw" },
+      "description": {
+        "uk": "Запит → тестова партія → контракт → поставки за графіком.",
+        "en": "Enquiry → trial batch → contract → scheduled deliveries.",
+        "pl": "Zapytanie → partia testowa → umowa → dostawy według harmonogramu."
+      },
+      "more": { "uk": "Як почати", "en": "How to start", "pl": "Jak zacząć" },
+      "card": {
+        "tag": { "uk": "Private label", "en": "Private label", "pl": "Private label" },
+        "big": { "uk": "Ваш бренд. Наш завод.", "en": "Your brand. Our factory.", "pl": "Twoja marka. Nasza fabryka." },
+        "text": {
+          "uk": "Філамент під вашою торговою маркою, з вашою упаковкою і маркуванням.",
+          "en": "Filament under your trademark, with your packaging and labelling.",
+          "pl": "Filament pod Twoją marką, z Twoim opakowaniem i oznakowaniem."
+        },
+        "link": { "uk": "Обговорити", "en": "Let’s talk", "pl": "Porozmawiajmy" },
+        "mono": "OEM",
+        "size": "m"
+      },
+      "children": [
+        { "icon": "arrow", "title": { "uk": "Як почати", "en": "How to start", "pl": "Jak zacząć" },
+          "description": { "uk": "Запит, тестова партія, контракт", "en": "Enquiry, trial batch, contract", "pl": "Zapytanie, partia testowa, umowa" } },
+        { "icon": "truck", "title": { "uk": "Умови та доставка", "en": "Terms & delivery", "pl": "Warunki i dostawa" },
+          "description": { "uk": "Мінімальна партія, ціни за обсяг, логістика", "en": "Minimum order, volume pricing, logistics", "pl": "Minimalne zamówienie, ceny za wolumen, logistyka" } },
+        { "icon": "box", "title": { "uk": "Private label / OEM", "en": "Private label / OEM", "pl": "Private label / OEM" },
+          "description": { "uk": "Ваш бренд, наш завод", "en": "Your brand, our factory", "pl": "Twoja marka, nasza fabryka" } },
+        { "icon": "users", "title": { "uk": "Стати дистриб’ютором", "en": "Become a distributor", "pl": "Zostań dystrybutorem" },
+          "description": { "uk": "Умови для партнерів в Україні та ЄС", "en": "Terms for partners in Ukraine and the EU", "pl": "Warunki dla partnerów w Ukrainie i UE" } },
+        { "icon": "cart", "url": "https://shop.drukar.ua", "title": { "uk": "B2B Shop", "en": "B2B Shop", "pl": "Sklep B2B" },
+          "description": { "uk": "Замовлення онлайн для зареєстрованих клієнтів", "en": "Online ordering for registered customers", "pl": "Zamówienia online dla zarejestrowanych klientów" } }
+      ]
+    },
+    {
+      "slug": "insights",
+      "title": { "uk": "Кейси та знання", "en": "Cases & Insights", "pl": "Realizacje i wiedza" },
+      "mega_title": { "uk": "Досвід серійного друку", "en": "Serial printing know-how", "pl": "Doświadczenie w druku seryjnym" },
+      "description": {
+        "uk": "Історії клієнтів і практичні гайди для тих, хто друкує тоннами.",
+        "en": "Customer stories and practical guides for those who print by the tonne.",
+        "pl": "Historie klientów i praktyczne poradniki dla tych, którzy drukują tonami."
+      },
+      "more": { "uk": "Усі матеріали", "en": "All articles", "pl": "Wszystkie materiały" },
+      "card": {
+        "tag": { "uk": "Гайд", "en": "Guide", "pl": "Poradnik" },
+        "big": { "uk": "Як друкувати PETG серіями без браку", "en": "How to print PETG in series without rejects", "pl": "Jak drukować PETG seryjnie bez braków" },
+        "text": {
+          "uk": "Температури, сушка і налаштування для парку з 100+ принтерів.",
+          "en": "Temperatures, drying and settings for a fleet of 100+ printers.",
+          "pl": "Temperatury, suszenie i ustawienia dla parku ponad 100 drukarek."
+        },
+        "link": { "uk": "Читати", "en": "Read", "pl": "Czytaj" },
+        "mono": "GUIDE 01",
+        "size": "s"
+      },
+      "children": [
+        { "icon": "case", "title": { "uk": "Кейси клієнтів", "en": "Customer cases", "pl": "Case studies" },
+          "description": { "uk": "Як виробники переходять на DRUKAR", "en": "How manufacturers switch to DRUKAR", "pl": "Jak producenci przechodzą na DRUKAR" } },
+        { "icon": "book", "title": { "uk": "Гайди та статті", "en": "Guides & articles", "pl": "Poradniki i artykuły" },
+          "description": { "uk": "Серійний друк PETG, сушка, зберігання", "en": "Serial PETG printing, drying, storage", "pl": "Seryjny druk PETG, suszenie, przechowywanie" } },
+        { "icon": "faq", "title": { "uk": "FAQ", "en": "FAQ", "pl": "FAQ" },
+          "description": { "uk": "Відповіді на часті питання закупівельників", "en": "Answers to common buyer questions", "pl": "Odpowiedzi na częste pytania kupców" } },
+        { "icon": "news", "title": { "uk": "Новини", "en": "News", "pl": "Aktualności" },
+          "description": { "uk": "Нові кольори, потужності, події", "en": "New colours, capacity, events", "pl": "Nowe kolory, moce produkcyjne, wydarzenia" } }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": { "uk": "Про компанію", "en": "About us", "pl": "O firmie" },
+      "mega_title": { "uk": "Український виробник філаменту", "en": "Ukrainian filament manufacturer", "pl": "Ukraiński producent filamentu" },
+      "description": {
+        "uk": "DRUKAR Production: власне обладнання, європейська первинна гранула, понад 100 фахівців.",
+        "en": "DRUKAR Production: in-house equipment, virgin European pellets, 100+ specialists.",
+        "pl": "DRUKAR Production: własny park maszynowy, europejski granulat pierwotny, ponad 100 specjalistów."
+      },
+      "more": { "uk": "Хто ми", "en": "Who we are", "pl": "Kim jesteśmy" },
+      "card": {
+        "tag": { "uk": "З 2024 року", "en": "Since 2024", "pl": "Od 2024 roku" },
+        "big": { "uk": "100+", "en": "100+", "pl": "100+" },
+        "text": {
+          "uk": "фахівців на виробництві. Від старту до 320 т на місяць.",
+          "en": "specialists in production. From launch to 320 t per month.",
+          "pl": "specjalistów w produkcji. Od startu do 320 t miesięcznie."
+        },
+        "link": { "uk": "Виробництво", "en": "Production", "pl": "Produkcja" },
+        "mono": "EST. 2024"
+      },
+      "children": [
+        { "icon": "person", "title": { "uk": "Хто ми", "en": "Who we are", "pl": "Kim jesteśmy" },
+          "description": { "uk": "Історія, команда, цінності", "en": "History, team, values", "pl": "Historia, zespół, wartości" } },
+        { "icon": "factory", "title": { "uk": "Виробництво", "en": "Production", "pl": "Produkcja" },
+          "description": { "uk": "Повний цикл: від гранули до котушки", "en": "Full cycle: from pellet to spool", "pl": "Pełny cykl: od granulatu do szpuli" } },
+        { "icon": "flask", "title": { "uk": "Лабораторія та контроль якості", "en": "Lab & quality control", "pl": "Laboratorium i kontrola jakości" },
+          "description": { "uk": "Розрив, вологість, діаметр кожної партії", "en": "Tensile, moisture and diameter of every batch", "pl": "Zerwanie, wilgotność i średnica każdej partii" } },
+        { "icon": "badge", "title": { "uk": "Сертифікати та документи", "en": "Certificates & documents", "pl": "Certyfikaty i dokumenty" },
+          "description": { "uk": "ТУ, протоколи випробувань", "en": "Specifications, test reports", "pl": "Warunki techniczne, protokoły badań" } },
+        { "icon": "briefcase", "title": { "uk": "Вакансії", "en": "Careers", "pl": "Kariera" },
+          "description": { "uk": "Приєднуйтесь до команди", "en": "Join the team", "pl": "Dołącz do zespołu" } }
+      ]
+    },
+    {
+      "slug": "contacts",
+      "title": { "uk": "Контакти", "en": "Contact", "pl": "Kontakt" },
+      "children": []
+    }
+  ]
+}
