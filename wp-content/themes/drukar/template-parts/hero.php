@@ -23,7 +23,7 @@ $drukar_parts = array(
 	'<path d="M20 76V54h18v22zM24 58v14h10V58z" fill-rule="evenodd"/>', // рамка
 );
 $drukar_cols   = 7;   // принтерів у ряду (останній обрізається краєм — ряд «триває»)
-$drukar_rows   = 6;   // рядів угору: колонка c має c+1 принтер (трикутник)
+$drukar_rows   = 4;   // рядів угору: колонка c має c+1 принтер (трикутник), обрізано по верху котушки
 $drukar_x0     = 478; // перший принтер
 $drukar_step_x = 68;
 $drukar_bottom = 620; // низ нижнього ряду = низ котушки
@@ -46,18 +46,19 @@ $drukar_step_y = 100;
 			</div>
 		</div>
 
-		<svg class="hero-art" viewBox="0 0 920 640" fill="none" role="img" aria-label="<?php echo esc_attr( drukar_t( 'hero_art' ) ); ?>">
+		<p class="hero__tagline-m"><?php echo esc_html( str_replace( '|', ' ', drukar_t( 'hero_tagline' ) ) ); ?></p>
+		<svg class="hero-art" viewBox="0 228 920 412" fill="none" role="img" aria-label="<?php echo esc_attr( drukar_t( 'hero_art' ) ); ?>">
 			<defs>
 				<linearGradient id="spoolFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A5BE0"/><stop offset="1" stop-color="#1B2A5E"/></linearGradient>
 				<!-- Принтери розчиняються до правого верхнього кута -->
-				<linearGradient id="farmFade" gradientUnits="userSpaceOnUse" x1="470" y1="620" x2="920" y2="20">
+				<linearGradient id="farmFade" gradientUnits="userSpaceOnUse" x1="470" y1="640" x2="920" y2="228">
 					<stop offset="0" stop-color="#fff"/>
-					<stop offset=".28" stop-color="#fff"/>
-					<stop offset=".62" stop-color="#fff" stop-opacity=".35"/>
-					<stop offset=".86" stop-color="#fff" stop-opacity="0"/>
+					<stop offset=".22" stop-color="#fff"/>
+					<stop offset=".5" stop-color="#fff" stop-opacity=".3"/>
+					<stop offset=".72" stop-color="#fff" stop-opacity="0"/>
 				</linearGradient>
-				<mask id="farmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="640">
-					<rect x="0" y="0" width="920" height="640" fill="url(#farmFade)"/>
+				<mask id="farmMask" maskUnits="userSpaceOnUse" x="0" y="228" width="920" height="412">
+					<rect x="0" y="228" width="920" height="412" fill="url(#farmFade)"/>
 				</mask>
 			</defs>
 
@@ -113,8 +114,15 @@ $drukar_step_y = 100;
 			<!-- Нитка з котушки в стояк, що живить усі ряди -->
 			<path d="M418 430 C 440 430, 452 440, 452 460 L 452 522" stroke="#2341BD" stroke-width="3"/>
 
+			<!-- Слоган у вільному куті трикутника (рядки сходинками під форму ферми) -->
+			<text class="hero-art__tagline" x="452" font-family="Unbounded, sans-serif" font-size="19" font-weight="700" fill="#0F1A3D">
+				<?php foreach ( explode( '|', drukar_t( 'hero_tagline' ) ) as $i => $line ) : ?>
+					<tspan x="452" y="<?php echo (int) ( 266 + $i * 29 ); ?>"<?php echo 0 === $i ? ' fill="#2341BD"' : ''; ?>><?php echo esc_html( $line ); ?></tspan>
+				<?php endforeach; ?>
+			</text>
+
 			<g font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="600" fill="#5A6688" letter-spacing="1.5">
-				<text x="40" y="226">Ø1.75 ±2%</text>
+				<text x="20" y="252">Ø1.75 ±2%</text>
 				<text x="40" y="638">3 KG</text>
 				<text x="478" y="638"><?php echo esc_html( drukar_t( 'hero_art_label' ) ); ?></text>
 			</g>

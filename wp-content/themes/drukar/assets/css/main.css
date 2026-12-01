@@ -193,12 +193,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stats span{font-size:13px;color:var(--muted)}
 
 /* Ілюстрація: котушка → нитка → лінія міні-принтерів */
+.hero__tagline-m{display:none}
 .hero-art{width:100%;max-width:860px;height:auto;justify-self:end;overflow:hidden}
 
 
 @media (max-width:900px){
   .hero__inner{grid-template-columns:1fr;padding:40px 18px 56px;gap:28px;min-height:0}
   .hero-art{order:-1;justify-self:center}
+  .hero__tagline-m{display:block;order:-2;margin:0;font-family:"Unbounded",sans-serif;font-weight:700;font-size:18px;color:var(--navy)}
+  .hero-art__tagline{display:none}
   .eyebrow{font-size:11px;letter-spacing:.1em}
   .stats b{font-size:20px;white-space:nowrap}
   .stats span{font-size:12px}

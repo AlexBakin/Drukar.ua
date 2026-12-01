@@ -57,6 +57,7 @@ function drukar_t( $key ) {
 			),
 			'hero_art'      => array( 'uk' => 'Котушка філаменту DRUKAR, з якої нитка йде в лінію 3D-принтерів, що друкують серійні деталі', 'en' => 'A DRUKAR filament spool feeding a line of 3D printers producing serial parts', 'pl' => 'Szpula filamentu DRUKAR zasilająca linię drukarek 3D, które drukują części seryjne' ),
 			'hero_art_label'=> array( 'uk' => 'СЕРІЯ · 24/7 · ×1000', 'en' => 'SERIES · 24/7 · ×1000', 'pl' => 'SERIA · 24/7 · ×1000' ),
+			'hero_tagline'  => array( 'uk' => 'Серійний філамент|для серійного|друку', 'en' => 'Serial filament|for serial|printing', 'pl' => 'Seryjny filament|do seryjnego|druku' ),
 			'hero_tds'      => array( 'uk' => 'Технічні дані', 'en' => 'Technical data', 'pl' => 'Dane techniczne' ),
 			'stat_1_big'    => array( 'uk' => '320&nbsp;т', 'en' => '320&nbsp;t', 'pl' => '320&nbsp;t' ),
 			'stat_1'        => array( 'uk' => 'на місяць', 'en' => 'per month', 'pl' => 'miesięcznie' ),
