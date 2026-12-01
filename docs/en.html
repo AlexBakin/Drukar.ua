@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRUKAR — шапка (драфт)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap"><style>/* DRUKAR — header, mega menu, mobile menu, hero. Згенеровано з прототипу drukar-header.html */
+
+:root{
+  --blue:#2341BD;
+  --blue-600:#1C35A0;
+  --blue-50:#EEF2FF;
+  --blue-100:#DCE4FF;
+  --navy:#0F1A3D;
+  --navy-2:#1B2A5E;
+  --muted:#5A6688;
+  --line:#E3E8F4;
+  --bg:#FFFFFF;
+  --header-h:76px;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--navy);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.container{max-width:1600px;margin:0 auto;padding:0 32px}
+
+/* ============ HEADER ============ */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);transition:box-shadow .25s}
+.header.scrolled{box-shadow:0 8px 30px -12px rgba(15,26,61,.18)}
+
+.header__row{height:var(--header-h);display:flex;align-items:center;gap:24px}
+
+/* signature line: тонка «нитка» під шапкою з точкою-соплом */
+.header__line{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);overflow:visible}
+.header__line::before{content:"";position:absolute;left:0;top:0;height:2px;width:var(--line-w,34%);background:linear-gradient(90deg,var(--navy-2),var(--blue) 70%,#5B78FF);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.header__line::after{content:"";position:absolute;top:-3px;left:calc(var(--line-w,34%) - 4px);width:8px;height:8px;border-radius:50%;background:#5B78FF;box-shadow:0 0 0 4px rgba(91,120,255,.18),0 0 14px 2px rgba(91,120,255,.55);transition:left .45s cubic-bezier(.2,.7,.2,1)}
+
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo__mark{width:34px;height:34px}
+.logo__word{font-family:"Unbounded",sans-serif;font-weight:700;font-size:21px;letter-spacing:.04em;color:var(--blue)}
+
+.nav{flex:1;display:flex;justify-content:center}
+.nav__list{list-style:none;display:flex;align-items:center;gap:2px}
+.nav__item{position:static}
+.nav__link{display:flex;align-items:center;gap:6px;height:var(--header-h);padding:0 13px;font-weight:600;font-size:15px;color:var(--navy);position:relative;white-space:nowrap;transition:color .2s}
+.nav__link .chev{width:10px;height:10px;transition:transform .25s;opacity:.55}
+.nav__link::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .25s;z-index:2}
+.nav__item:hover>.nav__link,.nav__item.open>.nav__link{color:var(--blue)}
+.nav__item:hover>.nav__link::after,.nav__item.open>.nav__link::after{transform:scaleX(1)}
+.nav__item:hover .chev,.nav__item.open .chev{transform:rotate(180deg);opacity:1}
+
+.actions{display:flex;align-items:center;gap:18px;flex:none}
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;font-weight:700;letter-spacing:.06em}
+.lang a{padding:4px 9px;border-radius:999px;color:var(--muted)}
+.lang a.active{background:var(--navy);color:#fff}
+.shop{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--navy-2)}
+.shop svg{width:14px;height:14px;color:var(--blue)}
+.shop:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:var(--radius);font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
+.btn--primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(35,65,189,.75)}
+.btn--primary:hover{background:var(--blue-600);transform:translateY(-1px)}
+.btn--ghost{border:1.5px solid var(--navy);color:var(--navy)}
+.btn--ghost:hover{background:var(--navy);color:#fff}
+.btn svg{width:16px;height:16px}
+
+/* ============ MEGA MENU ============ */
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(15,26,61,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.nav__item:hover>.mega,.nav__item.open>.mega,.nav__item:focus-within>.mega{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.mega__inner{display:grid;grid-template-columns:260px 1fr 340px;gap:40px;padding:36px 32px 40px;max-width:1600px;margin:0 auto}
+.mega__intro .kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.mega__intro h3{font-family:"Unbounded",sans-serif;font-size:22px;line-height:1.2;font-weight:700;margin:10px 0 10px;color:var(--navy)}
+.mega__intro p{font-size:14px;color:var(--muted)}
+.mega__intro .more{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-weight:700;font-size:14px;color:var(--blue)}
+.mega__links{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;align-content:start}
+.mega__links a{display:flex;gap:14px;padding:14px;border-radius:var(--radius);transition:background .2s}
+.mega__links a:hover{background:var(--blue-50)}
+.mega__links .ico{flex:none;width:38px;height:38px;border-radius:9px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center}
+.mega__links a:hover .ico{background:var(--blue);color:#fff}
+.mega__links .ico svg{width:19px;height:19px}
+.mega__links b{display:block;font-size:15px;font-weight:700;color:var(--navy)}
+.mega__links span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.mega__card{border-radius:14px;padding:26px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(91,120,255,.45),transparent 55%),linear-gradient(160deg,var(--navy-2),var(--navy) 70%)}
+.mega__card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.mega__card>*{position:relative}
+.mega__card .tag{font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:#9DB0FF}
+.mega__card .big{font-family:"Unbounded",sans-serif;font-size:40px;font-weight:700;line-height:1;margin:14px 0 6px}
+.mega__card p{font-size:14px;color:#C9D3F5}
+.mega__card .cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700;font-size:14px;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px}
+.mega__card .mono{position:absolute;right:20px;bottom:16px;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:rgba(255,255,255,.35)}
+
+/* ============ BURGER / MOBILE ============ */
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);place-items:center}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s,top .25s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu-open .burger span{background:transparent}
+.menu-open .burger span::before{top:0;transform:rotate(45deg)}
+.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+.mobile{display:none}
+
+@media (max-width:1599px){
+  .nav__link{padding:0 10px;font-size:14.5px}
+  .nav__link::after{left:10px;right:10px}
+  .actions{gap:14px}
+  .actions .shop{display:none}
+}
+@media (max-width:1360px){
+  .container{padding:0 24px}
+  .header__row{gap:16px}
+  .nav__link{padding:0 8px;font-size:14px}
+  .nav__link::after{left:8px;right:8px}
+  .btn{padding:0 18px;font-size:14px}
+  .logo__word{font-size:19px}
+}
+@media (max-width:1200px){
+  .nav,.actions .lang,.actions .btn{display:none}
+  .burger{display:grid}
+  .header__row{justify-content:space-between}
+  .actions .shop{display:flex}
+  .mobile{display:block;position:fixed;left:0;right:0;top:var(--header-h);bottom:0;background:#fff;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:49}
+  .menu-open .mobile{transform:none}
+  .menu-open{overflow:hidden}
+}
+@media (max-width:560px){
+  .container{padding:0 18px}
+  :root{--header-h:64px}
+  .logo__word{font-size:18px}
+  .logo__mark{width:28px;height:28px}
+  .actions .shop{display:none}
+}
+
+.m-acc{border-bottom:1px solid var(--line)}
+.m-acc>button,.m-acc>a{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-weight:700;font-size:17px;text-align:left}
+.m-acc>button svg{width:14px;height:14px;transition:transform .25s;color:var(--muted)}
+.m-acc.open>button{color:var(--blue)}
+.m-acc.open>button svg{transform:rotate(180deg);color:var(--blue)}
+.m-acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.m-acc.open .m-acc__panel{grid-template-rows:1fr}
+.m-acc__panel>div{overflow:hidden}
+.m-acc__panel a{display:block;padding:11px 20px 11px 36px;font-size:15px;font-weight:500;color:var(--navy-2);position:relative}
+.m-acc__panel a::before{content:"";position:absolute;left:20px;top:50%;width:6px;height:2px;background:var(--blue)}
+.m-acc__panel>div>a:last-child{margin-bottom:12px}
+.m-foot{padding:24px 20px 32px;display:grid;gap:14px}
+.m-foot .btn{justify-content:center;width:100%;height:52px}
+.m-foot .row{display:flex;justify-content:space-between;align-items:center}
+.m-foot .contact{font-size:14px;color:var(--muted)}
+.m-foot .contact b{color:var(--navy)}
+
+/* ============ MINI HERO (для контексту) ============ */
+.hero{position:relative;overflow:hidden;background:
+    radial-gradient(60% 70% at 100% 0%,rgba(35,65,189,.10),transparent 60%),
+    radial-gradient(50% 60% at 0% 100%,rgba(27,42,94,.06),transparent 60%),#fff}
+.hero__inner{min-height:calc(100vh - var(--header-h));display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:88px 32px 96px;max-width:1600px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--blue)}
+.hero h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,62px);line-height:1.05;letter-spacing:-.01em;margin:20px 0 22px;color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:560px}
+.hero__btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:56px;max-width:620px}
+.stats div{padding:18px 18px 0 0}
+.stats b{display:block;font-family:"Unbounded",sans-serif;font-size:26px;color:var(--navy)}
+.stats span{font-size:13px;color:var(--muted)}
+.hero__art{justify-self:center;width:100%;max-width:440px}
+@media (max-width:900px){
+  .hero__inner{grid-template-columns:1fr;padding:56px 18px 64px;gap:24px}
+  .hero__art{max-width:190px;order:-1;justify-self:start}
+  .hero__inner{min-height:0}
+  .stats b{font-size:20px;white-space:nowrap}
+  .stats span{font-size:12px}
+}
+
+/* ---- WordPress ---- */
+.mega__card--m .big{font-size:26px;line-height:1.15}
+.mega__card--s .big{font-size:24px;line-height:1.25}
+.admin-bar .header{top:32px}
+.admin-bar .mobile{top:calc(var(--header-h) + 32px)}
+@media (max-width:782px){.admin-bar .header{top:46px}.admin-bar .mobile{top:calc(var(--header-h) + 46px)}}
+@media (max-width:600px){.admin-bar .header{top:0}}
+.nav__item.current-menu-item>.nav__link,.nav__item.current-menu-ancestor>.nav__link{color:var(--blue)}
+.mega__links a.is-current{background:var(--blue-50)}
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}
+.skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px;border-radius:8px;color:var(--blue);font-weight:700}
+.logo__img{height:36px;width:auto;display:block}
+.nav__empty a{color:var(--blue);font-weight:600;font-size:14px}
+</style></head>
+<body class="home">
+<a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+<header class="header" id="header">
+	<div class="container header__row">
+		<a href="https://drukar.ua/en/" class="logo" aria-label="DRUKAR — home">
+			<svg class="logo__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+			<circle cx="20" cy="20" r="18" stroke="#2341BD" stroke-width="3.2"/>
+			<circle cx="20" cy="20" r="11.5" stroke="#2341BD" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+			<circle cx="20" cy="20" r="4.5" fill="#2341BD"/>
+		</svg>
+		<span class="logo__word">DRUKAR</span>
+	</a>
+
+		<nav class="nav" aria-label="Main menu">
+			<ul class="nav__list"><li class="nav__item has-mega"><a class="nav__link" href="#products" aria-haspopup="true" aria-expanded="false">Products<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__intro"><div class="kicker">Products</div><h3>Filament for serial production</h3><p>PLA and PETG Ø1.75 mm on 3 kg spools. Full cycle — from pellet to spool.</p><a class="more" href="#products">Full catalogue →</a></div><div class="mega__links"><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>PETG</b><span>Tensile strength up to 225 kg, for functional parts</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>PLA</b><span>Strength up to 275 kg, stable printing at high speeds</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.6 0-1.3-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H16a5 5 0 005-5c0-4.1-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg></div><div><b>Colours</b><span>15 colours, including a tactical range</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/></svg></div><div><b>Custom formulations</b><span>Your colour, composition and spool size</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><b>Technical data (TDS)</b><span>Material data sheets and print profiles</span></div></a></div><div class="mega__card"><div class="tag">Capacity</div><div class="big">320 t</div><p>of filament per month. Laser diameter control: Ø1.75 mm ±2%.</p><a class="cta" href="https://drukar.ua/en/#quote">Request a quote →</a><div class="mono">Ø1.75 ±2%</div></div></div></div></li><li class="nav__item has-mega"><a class="nav__link" href="#solutions" aria-haspopup="true" aria-expanded="false">Solutions<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__intro"><div class="kicker">Solutions</div><h3>Material for your application</h3><p>We work with those who print in series: hundreds of printers, 24/7, with no room for a “bad batch”.</p><a class="more" href="#solutions">All solutions →</a></div><div class="mega__links"><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg></div><div><b>Defence &amp; dual-use manufacturing</b><span>Housings, mounts, serial components</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><div><b>Print farms &amp; contract manufacturers</b><span>Consistent batches for your printer fleet</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><div><b>Industry</b><span>Tooling, jigs &amp; fixtures, serial parts</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div><div><b>Education &amp; R&amp;D</b><span>Labs, universities, prototyping</span></div></a></div><div class="mega__card"><div class="tag">For procurement</div><div class="big">0.02%</div><p>filament moisture. Consistent quality batch after batch — verified by our in-house lab.</p><a class="cta" href="https://drukar.ua/en/#quote">Our lab →</a><div class="mono">QC · BATCH</div></div></div></div></li><li class="nav__item has-mega"><a class="nav__link" href="#partnership" aria-haspopup="true" aria-expanded="false">Partnership<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__intro"><div class="kicker">Partnership</div><h3>From enquiry to regular supply</h3><p>Enquiry → trial batch → contract → scheduled deliveries.</p><a class="more" href="#partnership">How to start →</a></div><div class="mega__links"><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div><b>How to start</b><span>Enquiry, trial batch, contract</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></div><div><b>Terms &amp; delivery</b><span>Minimum order, volume pricing, logistics</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div><b>Private label / OEM</b><span>Your brand, our factory</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/></svg></div><div><b>Become a distributor</b><span>Terms for partners in Ukraine and the EU</span></div></a><a href="https://shop.drukar.ua"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></div><div><b>B2B Shop</b><span>Online ordering for registered customers</span></div></a></div><div class="mega__card mega__card--m"><div class="tag">Private label</div><div class="big">Your brand. Our factory.</div><p>Filament under your trademark, with your packaging and labelling.</p><a class="cta" href="https://drukar.ua/en/#quote">Let’s talk →</a><div class="mono">OEM</div></div></div></div></li><li class="nav__item has-mega"><a class="nav__link" href="#insights" aria-haspopup="true" aria-expanded="false">Cases &amp; Insights<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__intro"><div class="kicker">Cases &amp; Insights</div><h3>Serial printing know-how</h3><p>Customer stories and practical guides for those who print by the tonne.</p><a class="more" href="#insights">All articles →</a></div><div class="mega__links"><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div><div><b>Customer cases</b><span>How manufacturers switch to DRUKAR</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg></div><div><b>Guides &amp; articles</b><span>Serial PETG printing, drying, storage</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.2M12 17h.01"/></svg></div><div><b>FAQ</b><span>Answers to common buyer questions</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h12v16H6a2 2 0 01-2-2zM16 8h4v10a2 2 0 01-2 2h-2"/><path d="M8 8h4M8 12h4M8 16h4"/></svg></div><div><b>News</b><span>New colours, capacity, events</span></div></a></div><div class="mega__card mega__card--s"><div class="tag">Guide</div><div class="big">How to print PETG in series without rejects</div><p>Temperatures, drying and settings for a fleet of 100+ printers.</p><a class="cta" href="https://drukar.ua/en/#quote">Read →</a><div class="mono">GUIDE 01</div></div></div></div></li><li class="nav__item has-mega"><a class="nav__link" href="#about" aria-haspopup="true" aria-expanded="false">About us<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a><div class="mega"><div class="mega__inner"><div class="mega__intro"><div class="kicker">About us</div><h3>Ukrainian filament manufacturer</h3><p>DRUKAR Production: in-house equipment, virgin European pellets, 100+ specialists.</p><a class="more" href="#about">Who we are →</a></div><div class="mega__links"><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div><b>Who we are</b><span>History, team, values</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/></svg></div><div><b>Production</b><span>Full cycle: from pellet to spool</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/></svg></div><div><b>Lab &amp; quality control</b><span>Tensile, moisture and diameter of every batch</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><div><b>Certificates &amp; documents</b><span>Specifications, test reports</span></div></a><a href="#"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg></div><div><b>Careers</b><span>Join the team</span></div></a></div><div class="mega__card"><div class="tag">Since 2024</div><div class="big">100+</div><p>specialists in production. From launch to 320 t per month.</p><a class="cta" href="https://drukar.ua/en/#quote">Production →</a><div class="mono">EST. 2024</div></div></div></div></li><li class="nav__item"><a class="nav__link" href="#contacts">Contact</a></li></ul>		</nav>
+
+		<div class="actions">
+			<div class="lang" role="group" aria-label="Language"><a href="./" hreflang="uk" lang="uk" title="Українська">UA</a><a href="en.html" hreflang="en-GB" lang="en-GB" title="English" class="active" aria-current="true">EN</a><a href="pl.html" hreflang="pl-PL" lang="pl-PL" title="Polski">PL</a></div>			<a href="https://shop.drukar.ua" class="shop" target="_blank" rel="noopener">B2B Shop <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg></a>
+			<a href="https://drukar.ua/en/#quote" class="btn btn--primary">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+			<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile" id="burger"><span></span></button>
+		</div>
+	</div>
+	<div class="header__line" aria-hidden="true"></div>
+</header>
+
+<div class="mobile" id="mobile">
+	<div class="m-acc"><button type="button" aria-expanded="false" aria-controls="m-acc-0">Products<svg class="" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button><div class="m-acc__panel" id="m-acc-0"><div><a href="#products">Full catalogue</a><a href="#">PETG</a><a href="#">PLA</a><a href="#">Colours</a><a href="#">Custom formulations</a><a href="#">Technical data (TDS)</a></div></div></div><div class="m-acc"><button type="button" aria-expanded="false" aria-controls="m-acc-1">Solutions<svg class="" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button><div class="m-acc__panel" id="m-acc-1"><div><a href="#solutions">All solutions</a><a href="#">Defence &amp; dual-use manufacturing</a><a href="#">Print farms &amp; contract manufacturers</a><a href="#">Industry</a><a href="#">Education &amp; R&amp;D</a></div></div></div><div class="m-acc"><button type="button" aria-expanded="false" aria-controls="m-acc-2">Partnership<svg class="" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button><div class="m-acc__panel" id="m-acc-2"><div><a href="#partnership">How to start</a><a href="#">How to start</a><a href="#">Terms &amp; delivery</a><a href="#">Private label / OEM</a><a href="#">Become a distributor</a><a href="https://shop.drukar.ua">B2B Shop</a></div></div></div><div class="m-acc"><button type="button" aria-expanded="false" aria-controls="m-acc-3">Cases &amp; Insights<svg class="" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button><div class="m-acc__panel" id="m-acc-3"><div><a href="#insights">All articles</a><a href="#">Customer cases</a><a href="#">Guides &amp; articles</a><a href="#">FAQ</a><a href="#">News</a></div></div></div><div class="m-acc"><button type="button" aria-expanded="false" aria-controls="m-acc-4">About us<svg class="" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button><div class="m-acc__panel" id="m-acc-4"><div><a href="#about">Who we are</a><a href="#">Who we are</a><a href="#">Production</a><a href="#">Lab &amp; quality control</a><a href="#">Certificates &amp; documents</a><a href="#">Careers</a></div></div></div><div class="m-acc"><a href="#contacts">Contact</a></div>	<div class="m-foot">
+		<a href="https://drukar.ua/en/#quote" class="btn btn--primary">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+		<a href="https://shop.drukar.ua" class="btn btn--ghost" target="_blank" rel="noopener">B2B Shop</a>
+		<div class="row">
+			<div class="lang" role="group" aria-label="Language"><a href="./" hreflang="uk" lang="uk" title="Українська">UA</a><a href="en.html" hreflang="en-GB" lang="en-GB" title="English" class="active" aria-current="true">EN</a><a href="pl.html" hreflang="pl-PL" lang="pl-PL" title="Polski">PL</a></div>			<div class="contact"><a href="mailto:office@drukar.ua"><b>office@drukar.ua</b></a></div>
+		</div>
+	</div>
+</div>
+
+<main id="content">
+<section class="hero">
+	<div class="hero__inner">
+		<div>
+			<div class="eyebrow">Filament manufacturer · Ukraine</div>
+			<h1>Filament for <em>serial</em> production</h1>
+			<p class="lead">PLA and PETG for companies that need tonnes, not spools. 320&nbsp;t per month and the same quality batch after batch.</p>
+			<div class="hero__btns">
+				<a href="https://drukar.ua/en/#quote" class="btn btn--primary">Request a quote <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+				<a href="#tds" class="btn btn--ghost">Technical data</a>
+			</div>
+			<div class="stats">
+				<div><b>320&nbsp;t</b><span>per month</span></div>
+				<div><b>±2%</b><span>Ø1.75 mm tolerance</span></div>
+				<div><b>275&nbsp;kg</b><span>tensile strength</span></div>
+			</div>
+		</div>
+		<svg class="hero__art" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A5BE0"/><stop offset="1" stop-color="#1B2A5E"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="200" r="170" fill="url(#g1)"/>
+      <g stroke="rgba(255,255,255,.14)" stroke-width="2">
+        <circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="138"/><circle cx="200" cy="200" r="126"/><circle cx="200" cy="200" r="114"/><circle cx="200" cy="200" r="102"/><circle cx="200" cy="200" r="90"/>
+      </g>
+      <circle cx="200" cy="200" r="70" fill="#fff"/>
+      <circle cx="200" cy="200" r="70" stroke="#DCE4FF" stroke-width="10"/>
+      <circle cx="200" cy="200" r="22" fill="#0F1A3D"/>
+      <path d="M370 200 C 400 200, 400 260, 400 400" stroke="#2341BD" stroke-width="4"/>
+      <g font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="600" fill="#5A6688" letter-spacing="1.5">
+        <text x="12" y="30">Ø1.75 ±2%</text><text x="300" y="388">3 KG</text>
+      </g>
+    </svg>
+	</div>
+</section>
+</main>
+<script>/* DRUKAR header: mega menu, signature line, mobile accordion. */
+(function () {
+  'use strict';
+  var header = document.getElementById('header');
+  if (!header) return;
+  var nav = header.querySelector('.nav');
+  var line = header.querySelector('.header__line');
+  var items = Array.prototype.slice.call(header.querySelectorAll('.nav__item'));
+
+  function closeAll(except) {
+    items.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove('open');
+      var a = li.querySelector('.nav__link[aria-expanded]');
+      if (a) a.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Фірмова лінія «тягнеться» до пункту під курсором.
+  items.forEach(function (li) {
+    li.addEventListener('mouseenter', function () {
+      var r = li.getBoundingClientRect();
+      line.style.setProperty('--line-w', (r.left + r.width / 2) + 'px');
+    });
+  });
+  if (nav) nav.addEventListener('mouseleave', function () { line.style.removeProperty('--line-w'); });
+
+  // Клік / клавіатура: відкрити підменю (на десктопі ще й :hover у CSS).
+  items.forEach(function (li) {
+    if (!li.classList.contains('has-mega')) return;
+    var a = li.querySelector('.nav__link');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var open = !li.classList.contains('open');
+      closeAll(li);
+      li.classList.toggle('open', open);
+      a.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeAll(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeAll(); document.body.classList.remove('menu-open'); }
+  });
+
+  // Тінь при прокрутці.
+  var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Мобільне меню.
+  var burger = document.getElementById('burger');
+  if (burger) {
+    burger.addEventListener('click', function () {
+      var open = document.body.classList.toggle('menu-open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.m-acc > button'), function (b) {
+    b.addEventListener('click', function () {
+      var open = b.parentElement.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+</script></body>
+</html>
