@@ -27,8 +27,8 @@ defined( 'ABSPATH' ) || exit;
 
 		<div class="actions">
 			<?php drukar_language_switcher(); ?>
-			<a href="<?php echo esc_url( drukar_shop_url() ); ?>" class="shop" target="_blank" rel="noopener"><?php drukar_e( 'shop' ); ?> <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h7v7M13 3L4 12"/></svg></a>
 			<a href="<?php echo esc_url( drukar_cta_url() ); ?>" class="btn btn--primary"><?php drukar_e( 'cta' ); ?> <?php echo drukar_arrow(); // phpcs:ignore ?></a>
+			<a href="<?php echo esc_url( drukar_shop_url() ); ?>" class="btn btn--shop" target="_blank" rel="noopener" title="<?php echo esc_attr( drukar_t( 'shop' ) ); ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span><?php drukar_e( 'shop' ); ?></span></a>
 			<button class="burger" type="button" aria-label="<?php echo esc_attr( drukar_t( 'menu' ) ); ?>" aria-expanded="false" aria-controls="mobile" id="burger"><span></span></button>
 		</div>
 	</div>

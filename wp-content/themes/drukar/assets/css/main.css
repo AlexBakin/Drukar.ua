@@ -32,8 +32,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .header__line::after{content:"";position:absolute;top:-3px;left:calc(var(--line-w,34%) - 4px);width:8px;height:8px;border-radius:50%;background:#5B78FF;box-shadow:0 0 0 4px rgba(91,120,255,.18),0 0 14px 2px rgba(91,120,255,.55);transition:left .45s cubic-bezier(.2,.7,.2,1)}
 
 .logo{display:flex;align-items:center;gap:10px;flex:none}
-.logo__mark{width:34px;height:34px}
-.logo__word{font-family:"Unbounded",sans-serif;font-weight:700;font-size:21px;letter-spacing:.04em;color:var(--blue)}
 
 .nav{flex:1;display:flex;justify-content:center}
 .nav__list{list-style:none;display:flex;align-items:center;gap:2px}
@@ -49,15 +47,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;font-weight:700;letter-spacing:.06em}
 .lang a{padding:4px 9px;border-radius:999px;color:var(--muted)}
 .lang a.active{background:var(--navy);color:#fff}
-.shop{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--navy-2)}
-.shop svg{width:14px;height:14px;color:var(--blue)}
-.shop:hover{color:var(--blue)}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:var(--radius);font-weight:700;font-size:15px;white-space:nowrap;transition:background .2s,transform .2s,box-shadow .2s}
 .btn--primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(35,65,189,.75)}
 .btn--primary:hover{background:var(--blue-600);transform:translateY(-1px)}
 .btn--ghost{border:1.5px solid var(--navy);color:var(--navy)}
 .btn--ghost:hover{background:var(--navy);color:#fff}
 .btn svg{width:16px;height:16px}
+.btn--shop{border:1.5px solid var(--blue-100);color:var(--navy);gap:8px;background:#fff}
+.btn--shop svg{width:18px;height:18px;color:var(--blue)}
+.btn--shop:hover{border-color:var(--blue);color:var(--blue)}
 
 /* ============ MEGA MENU ============ */
 .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(15,26,61,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
@@ -86,7 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mega__card .mono{position:absolute;right:20px;bottom:16px;font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:rgba(255,255,255,.35)}
 
 /* ============ BURGER / MOBILE ============ */
-.burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);place-items:center}
+.burger{display:none;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);place-items:center}
 .burger span{display:block;width:18px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:background .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s,top .25s}
 .burger span::before{top:-6px}.burger span::after{top:6px}
@@ -96,25 +94,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .mobile{display:none}
 
-@media (max-width:1599px){
-  .nav__link{padding:0 10px;font-size:14.5px}
-  .nav__link::after{left:10px;right:10px}
-  .actions{gap:14px}
-  .actions .shop{display:none}
-}
-@media (max-width:1360px){
-  .container{padding:0 24px}
-  .header__row{gap:16px}
-  .nav__link{padding:0 8px;font-size:14px}
-  .nav__link::after{left:8px;right:8px}
+/* Адаптив: меню завжди відкритим рядком; бургер лише на телефонах (<768px). */
+@media (max-width:1440px){
+  .header__row{gap:18px}
+  .nav__link{padding:0 9px;font-size:14.5px}
+  .nav__link::after{left:9px;right:9px}
+  .actions{gap:12px}
   .btn{padding:0 18px;font-size:14px}
-  .logo__word{font-size:19px}
 }
-@media (max-width:1200px){
-  .nav,.actions .lang,.actions .btn{display:none}
+@media (max-width:1300px){
+  .container{padding:0 24px}
+  .nav__link{padding:0 7px;font-size:14px}
+  .nav__link::after{left:7px;right:7px}
+  .btn--shop span{display:none}
+  .btn--shop{padding:0 13px}
+}
+/* Ноутбук / планшет: два рядки — лого + кнопки зверху, меню рядком знизу */
+@media (max-width:1180px) and (min-width:768px){
+  .header__row{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}
+  .logo{order:1}
+  .actions{order:2;margin-left:auto}
+  .nav{order:3;flex:0 0 100%;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px}
+  .nav__list{width:100%;justify-content:space-between}
+  .nav__link{height:52px;padding:0 4px;font-size:14.5px}
+  .nav__link::after{left:4px;right:4px}
+  .btn--shop span{display:inline}
+  .btn--shop{padding:0 18px}
+  .mega__inner{grid-template-columns:1fr 1.6fr;gap:28px;padding:28px 24px 32px}
+  .mega__card{display:none}
+}
+@media (max-width:860px) and (min-width:768px){
+  .btn--shop span{display:none}
+  .btn--shop{padding:0 13px}
+  .nav__link{font-size:13.5px}
+  .mega__inner{grid-template-columns:1fr}
+  .mega__intro p,.mega__intro .more{display:none}
+}
+/* Телефон */
+@media (max-width:767px){
+  .nav,.actions .lang,.actions .btn--primary{display:none}
   .burger{display:grid}
   .header__row{justify-content:space-between}
-  .actions .shop{display:flex}
+  .btn--shop{height:44px;padding:0 12px}
+  .btn--shop span{display:none}
   .mobile{display:block;position:fixed;left:0;right:0;top:var(--header-h);bottom:0;background:#fff;overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:49}
   .menu-open .mobile{transform:none}
   .menu-open{overflow:hidden}
@@ -122,9 +144,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:560px){
   .container{padding:0 18px}
   :root{--header-h:64px}
-  .logo__word{font-size:18px}
-  .logo__mark{width:28px;height:28px}
-  .actions .shop{display:none}
+  .logo .logo__img{height:40px}
 }
 
 .m-acc{border-bottom:1px solid var(--line)}
@@ -179,5 +199,5 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mega__links a.is-current{background:var(--blue-50)}
 .screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}
 .skip-link:focus{clip:auto;clip-path:none;height:auto;width:auto;left:12px;top:12px;z-index:100;background:#fff;padding:10px 14px;border-radius:8px;color:var(--blue);font-weight:700}
-.logo__img{height:36px;width:auto;display:block}
+.logo__img{height:48px;width:auto;display:block}
 .nav__empty a{color:var(--blue);font-weight:600;font-size:14px}
