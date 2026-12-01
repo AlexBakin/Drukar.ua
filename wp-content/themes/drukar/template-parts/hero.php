@@ -23,7 +23,7 @@ $drukar_parts = array(
 	'<path d="M20 76V54h18v22zM24 58v14h10V58z" fill-rule="evenodd"/>', // рамка
 );
 $drukar_cols   = 7;   // принтерів у ряду (останній обрізається краєм — ряд «триває»)
-$drukar_rows   = 6;   // рядів угору, верхні розчиняються в білому
+$drukar_rows   = 6;   // рядів угору: колонка c має c+1 принтер (трикутник)
 $drukar_x0     = 478; // перший принтер
 $drukar_step_x = 68;
 $drukar_bottom = 620; // низ нижнього ряду = низ котушки
@@ -49,11 +49,11 @@ $drukar_step_y = 100;
 		<svg class="hero-art" viewBox="0 0 920 640" fill="none" role="img" aria-label="<?php echo esc_attr( drukar_t( 'hero_art' ) ); ?>">
 			<defs>
 				<linearGradient id="spoolFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A5BE0"/><stop offset="1" stop-color="#1B2A5E"/></linearGradient>
-				<!-- Ряди принтерів розчиняються догори в білий фон -->
-				<linearGradient id="farmFade" x1="0" y1="1" x2="0" y2="0">
+				<!-- Принтери розчиняються до правого верхнього кута -->
+				<linearGradient id="farmFade" gradientUnits="userSpaceOnUse" x1="470" y1="620" x2="920" y2="20">
 					<stop offset="0" stop-color="#fff"/>
-					<stop offset=".14" stop-color="#fff"/>
-					<stop offset=".5" stop-color="#fff" stop-opacity=".4"/>
+					<stop offset=".28" stop-color="#fff"/>
+					<stop offset=".62" stop-color="#fff" stop-opacity=".35"/>
 					<stop offset=".86" stop-color="#fff" stop-opacity="0"/>
 				</linearGradient>
 				<mask id="farmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="920" height="640">
@@ -61,17 +61,28 @@ $drukar_step_y = 100;
 				</mask>
 			</defs>
 
-			<!-- Ферма принтерів: ряди йдуть угору й зникають -->
+			<!-- Ферма принтерів трикутником: біля котушки 1 принтер, далі вправо колонки вищають -->
 			<g mask="url(#farmMask)">
-				<line x1="452" y1="0" x2="452" y2="<?php echo (int) ( $drukar_bottom - 98 ); ?>" stroke="#2341BD" stroke-width="3"/>
+				<?php
+				$drukar_feed = function ( $r ) use ( $drukar_bottom, $drukar_step_y ) {
+					return $drukar_bottom - 98 - $r * $drukar_step_y;
+				};
+				// Сходинки живлення по гіпотенузі трикутника + горизонтальна подача на кожен ряд.
+				$stairs = 'M452 ' . $drukar_feed( 0 );
+				for ( $r = 1; $r < $drukar_rows; $r++ ) {
+					$sx      = $drukar_x0 - 5 + $r * $drukar_step_x;
+					$stairs .= ' L' . $sx . ' ' . $drukar_feed( $r - 1 ) . ' L' . $sx . ' ' . $drukar_feed( $r );
+				}
+				?>
+				<path d="<?php echo esc_attr( $stairs ); ?>" stroke="#2341BD" stroke-width="2.5" stroke-linejoin="round"/>
 				<?php
 				for ( $r = 0; $r < $drukar_rows; $r++ ) :
 					$top  = $drukar_bottom - 86 - $r * $drukar_step_y;
-					$feed = $top - 12;
+					$sx   = 0 === $r ? 452 : $drukar_x0 - 5 + $r * $drukar_step_x;
 					?>
-					<line x1="452" y1="<?php echo (int) $feed; ?>" x2="920" y2="<?php echo (int) $feed; ?>" stroke="#2341BD" stroke-width="2.5"/>
+					<line x1="<?php echo (int) $sx; ?>" y1="<?php echo (int) $drukar_feed( $r ); ?>" x2="920" y2="<?php echo (int) $drukar_feed( $r ); ?>" stroke="#2341BD" stroke-width="2.5"/>
 					<?php
-					for ( $c = 0; $c < $drukar_cols; $c++ ) :
+					for ( $c = $r; $c < $drukar_cols; $c++ ) :
 						$x    = $drukar_x0 + $c * $drukar_step_x;
 						$part = $drukar_parts[ ( $c + $r * 3 ) % count( $drukar_parts ) ];
 						?>
