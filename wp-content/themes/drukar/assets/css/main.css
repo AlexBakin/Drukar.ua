@@ -193,16 +193,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stats span{font-size:13px;color:var(--muted)}
 
 /* Ілюстрація: котушка → нитка → лінія міні-принтерів */
-.hero-art{width:100%;max-width:860px;height:auto;justify-self:end;overflow:visible}
-.hero-art__flow{stroke-dasharray:4 22;animation:drukar-flow 1.4s linear infinite}
-.hero-art__hub{transform-box:view-box;transform-origin:270px 250px;animation:drukar-spin 14s linear infinite}
-.hero-art__head{animation:drukar-head 2.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-.hero-art__part{transform-box:fill-box;transform-origin:50% 100%;animation:drukar-grow 4.4s ease-in-out infinite;animation-delay:var(--d,0s)}
-@keyframes drukar-flow{to{stroke-dashoffset:-26}}
-@keyframes drukar-spin{to{transform:rotate(-360deg)}}
-@keyframes drukar-head{from{transform:translateX(0)}to{transform:translateX(26px)}}
-@keyframes drukar-grow{0%{transform:scaleY(.08);opacity:.5}60%,92%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.hero-art *{animation:none!important}}
+.hero-art{width:100%;max-width:860px;height:auto;justify-self:end;overflow:hidden}
+
 
 @media (max-width:900px){
   .hero__inner{grid-template-columns:1fr;padding:40px 18px 56px;gap:28px;min-height:0}
