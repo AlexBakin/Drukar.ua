@@ -176,26 +176,38 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .m-foot .contact{font-size:14px;color:var(--muted)}
 .m-foot .contact b{color:var(--navy)}
 
-/* ============ MINI HERO (для контексту) ============ */
+/* ============ HERO ============ */
 .hero{position:relative;overflow:hidden;background:
     radial-gradient(60% 70% at 100% 0%,rgba(35,65,189,.10),transparent 60%),
     radial-gradient(50% 60% at 0% 100%,rgba(27,42,94,.06),transparent 60%),#fff}
-.hero__inner{min-height:calc(100vh - var(--header-h));display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:88px 32px 96px;max-width:1600px;margin:0 auto}
+.hero__inner{min-height:calc(100vh - var(--header-h));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:72px 32px 80px;max-width:1600px;margin:0 auto}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--blue)}
-.hero h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,62px);line-height:1.05;letter-spacing:-.01em;margin:20px 0 22px;color:var(--navy)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--blue);flex:none}
+.hero h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(32px,3.9vw,58px);line-height:1.06;letter-spacing:-.01em;margin:20px 0 22px;color:var(--navy);text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .hero p.lead{font-size:18px;color:var(--muted);max-width:560px}
 .hero__btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:56px;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:48px;max-width:620px}
 .stats div{padding:18px 18px 0 0}
 .stats b{display:block;font-family:"Unbounded",sans-serif;font-size:26px;color:var(--navy)}
 .stats span{font-size:13px;color:var(--muted)}
-.hero__art{justify-self:center;width:100%;max-width:440px}
+
+/* Ілюстрація: котушка → нитка → лінія міні-принтерів */
+.hero-art{width:100%;max-width:860px;height:auto;justify-self:end;overflow:visible}
+.hero-art__flow{stroke-dasharray:4 22;animation:drukar-flow 1.4s linear infinite}
+.hero-art__hub{transform-box:view-box;transform-origin:270px 250px;animation:drukar-spin 14s linear infinite}
+.hero-art__head{animation:drukar-head 2.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.hero-art__part{transform-box:fill-box;transform-origin:50% 100%;animation:drukar-grow 4.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes drukar-flow{to{stroke-dashoffset:-26}}
+@keyframes drukar-spin{to{transform:rotate(-360deg)}}
+@keyframes drukar-head{from{transform:translateX(0)}to{transform:translateX(26px)}}
+@keyframes drukar-grow{0%{transform:scaleY(.08);opacity:.5}60%,92%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-art *{animation:none!important}}
+
 @media (max-width:900px){
-  .hero__inner{grid-template-columns:1fr;padding:56px 18px 64px;gap:24px}
-  .hero__art{max-width:190px;order:-1;justify-self:start}
-  .hero__inner{min-height:0}
+  .hero__inner{grid-template-columns:1fr;padding:40px 18px 56px;gap:28px;min-height:0}
+  .hero-art{order:-1;justify-self:center}
+  .eyebrow{font-size:11px;letter-spacing:.1em}
   .stats b{font-size:20px;white-space:nowrap}
   .stats span{font-size:12px}
 }
